@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+  namespace: chat-app
+
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+
+    spec:
+      containers:
+      - name: backend-pod
+        image: nikhilj1402/backend:latest
+        ports:
+        - containerPort: 5001
+
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+
+        env:
+        - name: NODE_ENV
+          value: production
+
+        - name: MONGODB_URI
+          value: mongodb://root:secret@mongo:27017/dbname?authSource=admin
+
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: mysecret
+              key: jwt   # ✅ FIXED
+
+        - name: PORT
+          value: "5001"

@@ -13,8 +13,7 @@ project/get_helm.sh
 .cache/
 .ssh/
 
-# Root hidden files (be careful, this ignores all dotfiles)
-.*
+
 
 # Logs
 logs
