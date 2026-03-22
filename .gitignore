@@ -4,3 +4,7 @@ project/q
 project/helm-v3.20.1-windows-amd64.tar.gz
 project/q.zip
 project/get_helm.sh
+/.kube
+/.cache
+/.ssh
+/.
